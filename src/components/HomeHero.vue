@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { projects } from '../data/projects'
 
 // Stats affichées sous la tagline
@@ -52,6 +53,14 @@ const stats = [
             <span>GitHub</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
+          <a href="/documents/CV_Eric_Schmoelzlin.pdf" target="_blank" rel="noopener" class="cta-github">
+            <span>Mon CV (PDF)</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <RouterLink to="/competences" class="cta-github">
+            <span>Tableau E5</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </RouterLink>
         </div>
       </div>
 
