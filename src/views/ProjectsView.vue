@@ -11,8 +11,8 @@ import ProjectCard from '../components/ProjectCard.vue'
         <p class="page-eyebrow">Tous les projets</p>
         <h1 class="page-title">Réalisations</h1>
         <p class="page-subtitle">
-          Trois projets de stage chez Lernumérique : Originel en projet
-          principal, et deux projets de développement à ses côtés. Chaque projet est documenté en détail.
+          Quatre projets de stage chez Lernumérique : Originel en projet
+          principal, et trois projets complémentaires à ses côtés. Chaque projet est documenté en détail.
         </p>
       </header>
 
