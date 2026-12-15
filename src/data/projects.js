@@ -27,7 +27,7 @@ export const projects = [
         role: 'Développeur stagiaire WordPress / WooCommerce',
         shortDescription: "Reconstruction complète d'une boutique de produits du terroir après un piratage : 299 produits, 6 classements sur mesure, référencement conservé. Site ouvert le 11/11/2026.",
         longDescription: "Originel vend en ligne des produits du terroir sous signe officiel de qualité (AOP, IGP, Label Rouge, bio…). L'ancien site WordPress avait été piraté : la cliente a choisi de reconstruire entièrement le site. J'ai repris la base déjà nettoyée, vérifié qu'il ne restait rien de suspect, importé le catalogue dans un nouveau site, puis construit et mis en ligne la nouvelle boutique avec ma tutrice et la cliente.",
-        stack: ['WordPress (FSE, blocs)', 'WooCommerce', 'PHP', 'JavaScript', 'CSS', 'theme.json', 'Git', 'Infomaniak'],
+        stack: ['WordPress (FSE, blocs)', 'WooCommerce', 'PHP', 'JavaScript', 'CSS', 'theme.json', 'Git', 'OVH'],
         slug: 'originel',
         featured: true,
         liveUrl: 'https://produits-origine.com',
@@ -113,7 +113,7 @@ add_action('init', 'originel_declarer_taxonomies');`
             },
             {
                 title: 'Mise en service',
-                content: "Je teste tout sur un site local (Local) avant l'hébergement Infomaniak. Ensuite, une étape = un ZIP = un commit Git : la syntaxe PHP de chaque ZIP est vérifiée (php -l), la version précédente est toujours gardée pour revenir en arrière, et je n'utilise pas SSH sur le site en production. Recette avant ouverture (parcours d'achat, e-mails, factures, TVA), ouverture au public le 11/11/2026, et un guide pratique pour que la cliente gère son site elle-même.",
+                content: "Je teste tout sur un site local (Local) avant l'hébergement OVH de ma tutrice. Ensuite, une étape = un ZIP = un commit Git : la syntaxe PHP de chaque ZIP est vérifiée (php -l), la version précédente est toujours gardée pour revenir en arrière, et je n'utilise pas SSH sur le site en production. Recette avant ouverture (parcours d'achat, e-mails, factures, TVA), ouverture au public le 11/11/2026, et un guide pratique pour que la cliente gère son site elle-même.",
             },
         ],
 
