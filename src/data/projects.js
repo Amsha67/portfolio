@@ -37,6 +37,11 @@ export const projects = [
             {
                 title: 'Contexte et objectifs',
                 content: "Le cahier des charges, rédigé par ma tutrice, fixait six objectifs : informer tous les publics sur les labels, valoriser labels et médailles, mettre en avant producteurs et terroirs, vendre simplement (y compris sur téléphone), avoir un site sain et sauvegardé que la cliente modifie elle-même, et garder le référencement de l'ancien site. Trois angles résument mon travail : la conduite du projet avec la cliente, la sécurité du site et la reprise des données.",
+                image: {
+                    src: '/projets/originel/accueil.png',
+                    alt: "Page d'accueil du site Originel en ligne",
+                    caption: "La page d'accueil en ligne : produits-origine.com"
+                },
             },
             {
                 title: 'Mode projet : rendez-vous client et prise en compte des retours',
@@ -45,6 +50,11 @@ export const projects = [
             {
                 title: 'Récupérer, nettoyer et transférer la base de données',
                 content: "L'ancien site avait été piraté. Avant de réutiliser la base, j'ai écrit des requêtes SQL d'inventaire et de contrôle : code injecté dans les produits, comptes administrateurs, doublons de métadonnées, variations orphelines, extensions de l'ancien site à ne pas réinstaller. Des scripts ont ensuite converti et transféré les données dans le nouveau site, dans l'ordre de la feuille de route (catégories, attributs, médias, puis les 299 produits), avec un test sur 3 produits avant l'import complet et un recomptage après. Les labels et médailles, auparavant écrits dans les titres, sont devenus six classements filtrables.",
+                image: {
+                    src: '/projets/originel/fiche-produit.png',
+                    alt: "Fiche produit avec appellation, région et producteur",
+                    caption: "Les données structurées sur la fiche produit : appellation, région, producteur"
+                },
                 code: {
                     title: 'Les 6 classements des produits',
                     description: "Une boucle déclare chaque taxonomie au moment du hook init. Ajouter un classement revient à ajouter une ligne au tableau.",
@@ -77,6 +87,11 @@ add_action('init', 'originel_declarer_taxonomies');`
             {
                 title: 'Sécuriser le WordPress',
                 content: "Un site déjà piraté une fois doit être protégé dès le départ. J'ai mis en place le pare-feu Wordfence, la double authentification (2FA) pour les comptes administrateur et gestionnaire de boutique, et la limitation des robots. Pour la continuité de service : sauvegardes automatiques UpdraftPlus (base chaque jour, gardée 14 jours ; fichiers chaque semaine). Pour la traçabilité : les journaux de Wordfence permettent de suivre les connexions et les tentatives bloquées, et chaque version de l'extension et du thème est numérotée et enregistrée dans Git.",
+                image: {
+                    src: '/projets/originel/wordfence-2fa.png',
+                    alt: "Écran Wordfence montrant la double authentification active",
+                    caption: "Double authentification Wordfence active sur le compte administrateur"
+                },
             },
             {
                 title: 'Suivre les logs, les spams et les robots',
@@ -85,6 +100,11 @@ add_action('init', 'originel_declarer_taxonomies');`
             {
                 title: 'Un thème et une extension sur mesure',
                 content: "J'ai développé un thème bloc (éditeur de site, theme.json) et une extension « Originel » avec des blocs Gutenberg natifs : pages label, carte interactive des régions, médailles, bandeau d'annonce, page Mon compte. Tous les textes et couleurs se modifient dans l'éditeur, pour que la cliente gère son site seule. Règle de robustesse : si l'extension est désactivée, le site continue de fonctionner comme une boutique WooCommerce standard, sans perte de données.",
+                image: {
+                    src: '/projets/originel/labels.png',
+                    alt: "Page des labels avec le sélecteur IGP, AOP, Bio, Label Rouge",
+                    caption: "Page label développée sur mesure"
+                },
             },
             {
                 title: 'Mise en service',
@@ -112,7 +132,7 @@ add_action('init', 'originel_declarer_taxonomies');`
         category: 'Stage 2ᵉ année',
         cadre: 'stage2',
         periode: 'dates à préciser',
-        title: 'Site de psychologue',
+        title: 'Site de Julie Bastien',
         subtitle: 'Site vitrine en Astro, déployé automatiquement',
         contribution: "Développement du site en Astro, mise en place de l'hébergement sur Cloudflare avec un déploiement automatique depuis GitHub, et audit d'accessibilité WCAG.",
         date: 'Stage chez Lernumérique',
@@ -131,14 +151,29 @@ add_action('init', 'originel_declarer_taxonomies');`
             {
                 title: 'Un site hors WordPress',
                 content: "Le site est développé avec Astro, un framework qui génère des pages HTML statiques : elles sont rapides à charger et n'ont pas de base de données ni d'administration exposée à protéger. C'est un bon complément à mes projets WordPress.",
+                image: {
+                    src: '/projets/psychologue/avant.png',
+                    alt: "Ancien site de la psychologue",
+                    caption: "Avant : l'ancien site"
+                },
             },
             {
                 title: 'Déploiement automatique',
                 content: "Le code est versionné sur GitHub, et Cloudflare publie automatiquement le site à chaque modification poussée. Il n'y a aucune copie manuelle de fichiers : la version en ligne est toujours celle du dépôt.",
+                image: {
+                    src: '/projets/psychologue/apres.png',
+                    alt: "Nouveau site de la psychologue en Astro",
+                    caption: "Après : le nouveau site en Astro"
+                },
             },
             {
                 title: 'Accessibilité',
                 content: "Un site de psychologue doit être utilisable par tous. J'ai réalisé un audit d'accessibilité selon les règles WCAG (le référentiel international dont s'inspire le RGAA en France).",
+                image: {
+                    src: '/projets/psychologue/plan-du-site.png',
+                    alt: "Plan du site interactif avec la liste des pages",
+                    caption: "Plan du site : chaque page reste accessible par une liste claire"
+                },
             },
         ],
 
