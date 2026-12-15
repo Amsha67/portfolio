@@ -13,7 +13,7 @@
           <h2>Éditeur du site</h2>
           <p>Le présent site est édité par :</p>
           <ul>
-            <li><strong>Nom</strong> : Eric Schmoezlin</li>
+            <li><strong>Nom</strong> : Eric Schmoelzlin</li>
             <li><strong>Statut</strong> : Étudiant en BTS SIO option SLAM, 2ᵉ année</li>
             <li><strong>Adresse</strong> : Strasbourg, France</li>
             <li><strong>Email</strong> : <a href="mailto:contact@ericschmoezlin.fr">contact@ericschmoezlin.fr</a></li>
@@ -34,7 +34,7 @@
           <h2>Propriété intellectuelle</h2>
           <p>
             L'ensemble du contenu de ce site (textes, images, code source, design)
-            est la propriété exclusive de Eric Schmoezlin, sauf mention contraire.
+            est la propriété exclusive de Eric Schmoelzlin, sauf mention contraire.
             Toute reproduction, représentation, modification ou exploitation totale
             ou partielle sans autorisation préalable est interdite.
           </p>

@@ -28,7 +28,7 @@ watch(() => route.fullPath, () => closeMenu())
 
 <template>
   <header class="site-header" :class="{ 'menu-open': isMenuOpen }">
-    <RouterLink to="/" class="brand" @click="closeMenu">Eric Schmoezlin</RouterLink>
+    <RouterLink to="/" class="brand" @click="closeMenu">Eric Schmoelzlin</RouterLink>
 
     <nav class="main-nav" aria-label="Navigation principale">
       <a v-for="link in links" :key="link.href" :href="link.href">

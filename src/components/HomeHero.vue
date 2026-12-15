@@ -18,7 +18,7 @@ const stats = [
         <p class="hero-eyebrow">Portfolio 2026 — 2027</p>
 
         <h1 class="hero-title">
-          Eric <em>Schmoezlin</em>
+          Eric <em>Schmoelzlin</em>
         </h1>
 
         <p class="hero-tagline">
@@ -65,7 +65,7 @@ const stats = [
       </div>
 
       <div class="hero-photo">
-         <img src="/images/icon.png" alt="Portrait d'Eric Schmoezlin" />
+         <img src="/images/icon.png" alt="Portrait d'Eric Schmoelzlin" />
       </div>
 
     </div>

@@ -20,7 +20,7 @@ const socialLinks = [
     <div class="footer-inner">
 
       <div class="footer-block footer-brand">
-        <p class="brand-name">Eric Schmoezlin</p>
+        <p class="brand-name">Eric Schmoelzlin</p>
         <p class="brand-tagline">· Étudiant BTS SIO SLAM <br> · Développeur <br>· Strasbourg</p>
       </div>
 
@@ -48,7 +48,7 @@ const socialLinks = [
     </div>
 
     <div class="footer-bottom">
-      <p class="copyright">© {{ year }} Eric Schmoezlin. Tous droits réservés.</p>
+      <p class="copyright">© {{ year }} Eric Schmoelzlin. Tous droits réservés.</p>
       <p class="stack-info">Vue 3 · Vite · Vercel</p>
     </div>
   </footer>
