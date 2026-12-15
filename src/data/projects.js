@@ -106,9 +106,9 @@ add_action('init', 'originel_declarer_taxonomies');`
                 title: 'Un thème et une extension sur mesure',
                 content: "J'ai développé un thème bloc (éditeur de site, theme.json) et une extension « Originel » avec des blocs Gutenberg natifs : pages label, carte interactive des régions, médailles, bandeau d'annonce, page Mon compte. Tous les textes et couleurs se modifient dans l'éditeur, pour que la cliente gère son site seule. Règle de robustesse : si l'extension est désactivée, le site continue de fonctionner comme une boutique WooCommerce standard, sans perte de données.",
                 image: {
-                    src: '/projets/originel/labels.png',
-                    alt: "Page des labels avec le sélecteur IGP, AOP, Bio, Label Rouge",
-                    caption: "Page label développée sur mesure"
+                    src: '/projets/originel/carte-territoires.png',
+                    alt: "Carte interactive des régions de France avec la liste des destinations et le nombre de produits",
+                    caption: "Carte interactive des territoires, développée sur mesure (France, Europe, Monde)"
                 },
             },
             {
@@ -124,7 +124,10 @@ add_action('init', 'originel_declarer_taxonomies');`
         },
 
         documents: [],
-        images: [],
+        images: [
+            { src: '/projets/originel/labels.png', alt: "Page des labels avec le sélecteur IGP, AOP, Bio, Label Rouge", caption: 'Page label développée sur mesure' },
+            { src: '/projets/originel/carte-territoires.png', alt: "Carte interactive des territoires", caption: 'Carte interactive des territoires' },
+        ],
         codeBlocks: [],
         competences: ['C', 'D', 'F'],
     },
