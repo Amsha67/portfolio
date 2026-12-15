@@ -36,18 +36,18 @@ export const projects = [
         sections: [
             {
                 title: 'Contexte et objectifs',
-                content: "Le cahier des charges, rédigé par ma tutrice, fixait six objectifs : informer tous les publics sur les labels, valoriser labels et médailles, mettre en avant producteurs et terroirs, vendre simplement (y compris sur téléphone), avoir un site sain et sauvegardé que la cliente modifie elle-même, et garder le référencement de l'ancien site.",
+                content: "Le cahier des charges, rédigé par ma tutrice, fixait six objectifs : informer tous les publics sur les labels, valoriser labels et médailles, mettre en avant producteurs et terroirs, vendre simplement (y compris sur téléphone), avoir un site sain et sauvegardé que la cliente modifie elle-même, et garder le référencement de l'ancien site. Trois angles résument mon travail : la conduite du projet avec la cliente, la sécurité du site et la reprise des données.",
             },
             {
-                title: 'Vérifier la base avant de la réutiliser',
-                content: "Avant tout import, j'ai écrit des requêtes SQL d'inventaire et de contrôle sur la base reprise : code injecté dans les produits, comptes administrateurs, doublons de métadonnées, variations orphelines, extensions de l'ancien site à ne pas réinstaller. J'ai appris le SQL appliqué à WordPress à cette occasion.",
+                title: 'Mode projet : rendez-vous client et prise en compte des retours',
+                content: "J'ai mené les rendez-vous avec la cliente (21/10, 27/10, 28/10, 04/11, 09/11) pour présenter l'avancement et recueillir ses retours. Chaque retour est noté dans l'onglet « Anomalies » du tableau de suivi (numéro, zone, constat, proposition, statut, décision), puis traité élément par élément. Pour chaque choix visuel, plusieurs propositions sont présentées ; sur le site ouvert, tout nouveau visuel est construit caché et n'est activé qu'après validation de la cliente. Le temps est relevé chaque jour : 164 heures sur 20 jours au 18/11/2026, comparées au budget estimé.",
             },
             {
-                title: 'Des données enfin structurées',
-                content: "Dans l'ancien site, le label ou la médaille était écrit dans le titre du produit (« … AOP Médaille d'or 2026 »), donc impossible à filtrer. Un script de conversion a séparé le nom court, les labels et les médailles, et j'ai déclaré six classements (taxonomies) attachés aux produits WooCommerce. Ajouter un classement revient à ajouter une ligne au tableau.",
+                title: 'Récupérer, nettoyer et transférer la base de données',
+                content: "L'ancien site avait été piraté. Avant de réutiliser la base, j'ai écrit des requêtes SQL d'inventaire et de contrôle : code injecté dans les produits, comptes administrateurs, doublons de métadonnées, variations orphelines, extensions de l'ancien site à ne pas réinstaller. Des scripts ont ensuite converti et transféré les données dans le nouveau site, dans l'ordre de la feuille de route (catégories, attributs, médias, puis les 299 produits), avec un test sur 3 produits avant l'import complet et un recomptage après. Les labels et médailles, auparavant écrits dans les titres, sont devenus six classements filtrables.",
                 code: {
                     title: 'Les 6 classements des produits',
-                    description: "Une boucle déclare chaque taxonomie au moment du hook init. public => true crée une page publique par valeur (par exemple /label/aop/), utile pour le référencement.",
+                    description: "Une boucle déclare chaque taxonomie au moment du hook init. Ajouter un classement revient à ajouter une ligne au tableau.",
                     language: 'php',
                     code: `// originel/originel.php (simplifié)
 const ORIGINEL_TAXONOMIES = [
@@ -75,50 +75,29 @@ add_action('init', 'originel_declarer_taxonomies');`
                 },
             },
             {
-                title: 'Répondre aux demandes de la cliente',
-                content: "Après chaque rendez-vous (21/10, 27/10, 28/10, 04/11, 09/11), les retours sont notés dans l'onglet « Anomalies » du tableau de suivi : numéro, zone, constat, proposition, statut, décision. Exemple : la cliente voulait afficher la date de durabilité minimale (DDM) de chaque produit. J'utilise les hooks de WooCommerce au lieu de modifier son code, et la saisie est nettoyée puis validée par une expression régulière.",
-                code: {
-                    title: 'Un champ DDM dans la fiche produit',
-                    description: "Seule une valeur AAAA-MM avec un mois de 01 à 12 est enregistrée. Le nonce et les droits sont vérifiés par WooCommerce à l'enregistrement.",
-                    language: 'php',
-                    code: `// originel/ddm.php
-const ORIGINEL_DDM = '_originel_ddm';   // métadonnée « AAAA-MM »
-
-function originel_ddm_lisible(string $valeur): string
-{
-    if (!preg_match('/^(\\d{4})-(0[1-9]|1[0-2])$/', $valeur, $m)) {
-        return '';
-    }
-    return date_i18n('F Y', mktime(0, 0, 0, (int) $m[2], 1, (int) $m[1]));
-}
-
-// Enregistrer la valeur quand on sauvegarde le produit
-add_action('woocommerce_admin_process_product_object', function (WC_Product $produit) {
-    if (isset($_POST[ORIGINEL_DDM])) {
-        $valeur = sanitize_text_field(wp_unslash($_POST[ORIGINEL_DDM]));
-        $produit->update_meta_data(ORIGINEL_DDM, originel_ddm_lisible($valeur) !== '' ? $valeur : '');
-    }
-});`
-                },
+                title: 'Sécuriser le WordPress',
+                content: "Un site déjà piraté une fois doit être protégé dès le départ. J'ai mis en place le pare-feu Wordfence, la double authentification (2FA) pour les comptes administrateur et gestionnaire de boutique, et la limitation des robots. Pour la continuité de service : sauvegardes automatiques UpdraftPlus (base chaque jour, gardée 14 jours ; fichiers chaque semaine). Pour la traçabilité : les journaux de Wordfence permettent de suivre les connexions et les tentatives bloquées, et chaque version de l'extension et du thème est numérotée et enregistrée dans Git.",
             },
             {
-                title: 'Sécurité, sauvegardes et référencement',
-                content: "Sauvegardes automatiques UpdraftPlus (base chaque jour, gardée 14 jours ; fichiers chaque semaine), pare-feu Wordfence avec double authentification des comptes administrateurs, anti-spam, bandeau de cookies. Côté référencement : 75 redirections des anciennes adresses pour ne pas perdre Google, données structurées, 43 descriptions de catégories, et une note PageSpeed mobile passée de 58 à 68 (images en WebP, préchargement, cache).",
+                title: 'Suivre les logs, les spams et les robots',
+                content: "Après l'ouverture, les statistiques affichaient environ 5 000 visiteurs par mois : en analysant le trafic, il s'agissait surtout de robots. Des filtres ont ramené le chiffre à environ 150 vrais visiteurs français par mois, et les robots ont été limités dans Wordfence. Le formulaire de contact recevait des spams : Antispam Bee, un champ piège (honeypot) et un jeton ont réglé le problème. Les pages introuvables (404) apparues après l'ouverture ont été surveillées, puis corrigées par 75 redirections.",
             },
             {
-                title: 'Déploiement et mise en service',
+                title: 'Mise en service',
                 content: "Développement sur un site local, puis copie complète sur l'hébergement OVH en SSH avec WP-CLI le 05/11. Ensuite, une étape = un ZIP = un commit Git, avec vérification de la syntaxe PHP (php -l) avant chaque envoi et le ZIP précédent gardé pour revenir en arrière. Recette avant ouverture (parcours d'achat, e-mails, factures, TVA), ouverture au public le 11/11/2026, et un guide pratique pour que la cliente gère son site elle-même.",
             },
-            {
-                title: 'Suivi du projet',
-                content: "Le temps est relevé chaque jour dans un tableau de suivi : 164 heures sur 20 jours au 18/11/2026, comparées au budget estimé. Chaque nouveau visuel est d'abord construit caché, présenté à la cliente dans un dossier de validation, puis activé. Le projet continue : pages de label, espace « Mon compte » et nettoyage du code avant la version 1.",
-            },
         ],
+
+        preuves: {
+            C: "Vérification et nettoyage de la base reprise après piratage, transfert des données par scripts, pare-feu Wordfence, double authentification des comptes administrateurs, sauvegardes UpdraftPlus, versions numérotées dans Git.",
+            D: "Suivi des logs, du trafic de robots et des spams du formulaire de contact (Antispam Bee, honeypot, jeton), 404 corrigées par 75 redirections, onglet « Anomalies » pour suivre les demandes de la cliente.",
+            F: "Rendez-vous client datés, retours tracés et traités un par un, validation de la cliente avant toute modification visible, 164 h relevées et comparées au budget.",
+        },
 
         documents: [],
         images: [],
         codeBlocks: [],
-        competences: ['C', 'D', 'E', 'F', 'G', 'H'],
+        competences: ['C', 'D', 'F'],
     },
 
     // ============================================================
@@ -254,7 +233,11 @@ add_action('woocommerce_admin_process_product_object', function (WC_Product $pro
 
         images: [],
         codeBlocks: [],
-        competences: ['C', 'D', 'E', 'F', 'G', 'H'],
+        preuves: {
+            G: "Service d'inscription, de connexion et de profil utilisable de bout en bout (Vue 3 + API Laravel Sanctum), parcours visiteur limité à 2 tests, tests Postman, documentation utilisateur FRONTEND.md.",
+            H: "Montée en compétences en situation réelle sur Vue 3, TypeScript et Laravel, prise en compte des exigences RGPD des données de santé, documentation technique de passation.",
+        },
+        competences: ['G', 'H'],
     },
 
     // ============================================================
@@ -359,106 +342,11 @@ $response = Http::asForm()->post('https://oauth2.googleapis.com/token', [
         documents: [],
         images: [],
         codeBlocks: [],
-        competences: ['C', 'D', 'E', 'F', 'G', 'H'],
-    },
-
-    // ============================================================
-    // 04 — CPXCP (réalisation personnelle)
-    // ============================================================
-    {
-        num: '04',
-        category: 'Réalisation personnelle',
-        cadre: 'perso',
-        periode: '2026 → 28/10/26 (début à préciser)',
-        title: 'cpxcp',
-        subtitle: 'Site vitrine WordPress, de la création à la maintenance',
-        contribution: "Projet mené seul pour un client : recueil et tri des besoins, choix techniques, installation chez Hostinger, thème enfant (shortcodes PHP, CSS, JavaScript), formulaires sécurisés, tests, déploiement de chaque version, gestion des incidents, SMTP et référencement. Le client a fourni les contenus et validé les étapes. Un assistant IA m'a aidé à concevoir et écrire le code, que j'ai relu, testé et intégré.",
-        date: '2026',
-        duration: 'Site validé le 28/10/2026, maintenance en novembre',
-        location: 'Strasbourg',
-        role: 'Conception, développement et maintenance',
-        shortDescription: "Site vitrine de 12 pages de prestations pour une entreprise de nettoyage strasbourgeoise (ex-Clean & CO) : formulaires de devis et de recrutement sécurisés, SEO local, client autonome.",
-        longDescription: "Cleaning Power & Check Power est une entreprise de nettoyage et de services à Strasbourg, pour les professionnels et les particuliers. Elle n'avait pas de site. J'ai conçu, mis en ligne et je maintiens sa vitrine : 12 pages de prestations, demandes de devis et candidatures en ligne, conformité RGPD et référencement local.",
-        stack: ['WordPress', 'Astra (thème enfant)', 'Elementor', 'PHP', 'CSS', 'JavaScript', 'Hostinger'],
-        slug: 'cpxcp',
-        featured: true,
-        liveUrl: 'https://cpxcp.com',
-        githubUrl: null,
-
-        sections: [
-            {
-                title: 'Contexte et objectifs',
-                content: "Objectifs : un site professionnel et responsive au design premium (fond sombre, accent vert néon), 12 pages de prestations (5 pour les professionnels, 7 pour les particuliers), des formulaires de devis et de recrutement avec envoi de CV, le respect du RGPD, une bonne visibilité sur Google à Strasbourg, et un client autonome pour modifier ses textes.",
-                image: {
-                    src: '/clean-co/images/accueil.png',
-                    alt: "Page d'accueil du site cpxcp",
-                    caption: "Page d'accueil du site"
-                },
-            },
-            {
-                title: 'Un formulaire public bien protégé',
-                content: "Un formulaire est une porte d'entrée pour les robots et les attaques. Le formulaire de devis est protégé en plusieurs couches : jeton anti-falsification (nonce, contre le CSRF), champ piège anti-robot, nettoyage, validation côté serveur et limite de 5 envois par tranche de 10 minutes et par adresse IP (IP hachée, pour ne pas la stocker en clair).",
-                code: {
-                    title: 'devis.php (extrait)',
-                    description: "La validation du navigateur se contourne : tout est revérifié côté serveur.",
-                    language: 'php',
-                    code: `// 1. Nonce : le formulaire vient bien de notre page
-if ( ! wp_verify_nonce( sanitize_text_field( cp_devis_champ( 'cp_devis_nonce' ) ), 'cp_devis_submit' ) ) {
-    cp_devis_redirect( 'expire' );
-}
-// 2. Champ piège : un robot l'a rempli, on lui fait croire que c'est envoyé
-if ( cp_devis_champ( 'cp_website' ) !== '' ) {
-    cp_devis_redirect( 'ok' );
-}
-// 3. Nettoyage puis validation côté serveur
-$email  = sanitize_email( cp_devis_champ( 'cp_email' ) );
-$valide = $nom !== '' && mb_strlen( $nom ) <= 100
-    && is_email( $email )
-    && in_array( $type, array( 'b2b', 'b2c' ), true )
-    && isset( $_POST['cp_rgpd'] );
-// 4. Limite : 5 demandes par tranche de 10 minutes et par IP
-$cle    = 'cp_devis_' . md5( $ip . wp_salt() );
-$envois = (int) get_transient( $cle );
-if ( $envois >= 5 ) {
-    cp_devis_redirect( 'limite' );
-}
-set_transient( $cle, $envois + 1, 10 * MINUTE_IN_SECONDS );`
-                },
-            },
-            {
-                title: 'Incident : la page blanche du 24/10',
-                content: "Le site affichait une page blanche, mais le cache masquait la panne et le journal d'erreurs PHP ne montrait rien. Diagnostic : le dossier des thèmes avait disparu du serveur. Solution : restauration complète depuis la sauvegarde de l'hébergeur du 20/10, puis vérification des modifications perdues, terminée le 27/10. Ce que j'en retiens : tester avec une adresse qui contourne le cache, et garder chaque version du thème en ZIP pour revenir en arrière.",
-            },
-            {
-                title: 'Rendre le client autonome',
-                content: "Une page d'administration « Contenu du site » regroupe environ 280 champs modifiables. La fonction cp_t() cherche d'abord le texte saisi par le client, sinon la valeur réglée dans Elementor, sinon le texte d'origine : un champ vidé par erreur ne laisse jamais de trou sur le site. Un guide client PDF de 13 pages accompagne l'outil.",
-                image: {
-                    src: '/clean-co/images/service.png',
-                    alt: "Page d'une prestation du site cpxcp",
-                    caption: "Une page de prestation"
-                },
-                code: {
-                    title: 'cp-contenu.php — cp_t()',
-                    description: "Trois niveaux de repli : saisie du client, réglage Elementor, texte d'origine.",
-                    language: 'php',
-                    code: `function cp_t( $key, $att = null ) {
-    $saved = get_option( 'cp_contenu', array() );
-    if ( isset( $saved[ $key ] ) && $saved[ $key ] !== '' ) return $saved[ $key ];
-    if ( $att !== null && $att !== '' ) return $att;
-    return cp_t_origine( $key );
-}`
-                },
-            },
-            {
-                title: 'Déploiement et maintenance',
-                content: "Le thème enfant est livré en ZIP versionné (v2 à v6), avec vérification php -l avant chaque envoi et l'ancienne version gardée en secours, puis purge du cache. En novembre : e-mails des formulaires qui tombaient en spam corrigés par SMTP (13/11), plan de référencement local (Search Console, fiche Google Business) et audit SEO et sécurité (18/11).",
-            },
-        ],
-
-        documents: [],
-        images: [],
-        codeBlocks: [],
-        competences: ['C', 'D', 'E', 'F', 'G', 'H'],
+        preuves: {
+            E: "Préparation de la boutique WooCommerce du client : noms de produits formatés, descriptions commerciales, catégories, attributs filtrables et CSV d'import pour environ 190 produits.",
+            H: "Apprentissage autonome de l'API Claude, de l'API Google Sheets et d'OAuth 2 avec JWT signé à la main, documentation réutilisable pour d'autres catalogues.",
+        },
+        competences: ['E', 'H'],
     },
 
 ]

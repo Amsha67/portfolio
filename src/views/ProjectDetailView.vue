@@ -178,7 +178,7 @@ const projectCompetences = computed(() => {
       Compétences validées
     </h2>
     <p class="section-content">
-      Ce projet mobilise les compétences suivantes du référentiel BTS SIO option SLAM.
+      Les compétences que ce projet démontre le mieux, avec la preuve correspondante.
     </p>
 
     <ul class="competences-list">
@@ -186,7 +186,8 @@ const projectCompetences = computed(() => {
         <span class="comp-code">{{ comp.code }}</span>
         <div class="comp-info">
           <p class="comp-label">{{ comp.label }}</p>
-          <p class="comp-details">{{ comp.details }}</p>
+          <!-- La preuve propre à ce projet si elle existe, sinon la définition du référentiel -->
+          <p class="comp-details">{{ project.preuves?.[comp.code] ?? comp.details }}</p>
         </div>
       </li>
     </ul>

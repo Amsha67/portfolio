@@ -45,8 +45,8 @@ const trackStyle = computed(() => ({
         <p class="section-eyebrow">Réalisations</p>
         <h2 class="section-title">Projets <em>récents</em></h2>
         <p class="section-subtitle">
-          Quatre projets choisis : trois réalisés en stage et un projet
-          personnel. Documentation complète pour chacun.
+          Trois projets de stage chez Lernumérique : Originel en projet
+          principal, et deux projets de développement à ses côtés. Documentation complète pour chacun.
         </p>
       </header>
 
