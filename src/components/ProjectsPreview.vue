@@ -45,8 +45,8 @@ const trackStyle = computed(() => ({
         <p class="section-eyebrow">Réalisations</p>
         <h2 class="section-title">Projets <em>récents</em></h2>
         <p class="section-subtitle">
-          Six projets en cours d'année, en formation comme en milieu
-          professionnel. Documentation complète pour chacun.
+          Quatre projets choisis : trois réalisés en stage et un projet
+          personnel. Documentation complète pour chacun.
         </p>
       </header>
 

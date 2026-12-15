@@ -1,6 +1,6 @@
 <script setup>
 const infos = [
-  { label: 'Formation',    value: 'BTS SIO SLAM, 1ʳᵉ année' },
+  { label: 'Formation',    value: 'BTS SIO SLAM, 2ᵉ année' },
   { label: 'Localisation', value: 'Strasbourg, Grand Est' },
   { label: 'Statut',       value: 'Étudiant et freelance' },
   { label: 'Stack',        value: 'PHP, MySQL, Vue.js, Node.js' },
@@ -23,7 +23,7 @@ const infos = [
       <div class="about-grid">
         <div class="about-text">
           <p>
-            Étudiant en première année de <strong>BTS SIO option SLAM</strong>
+            Étudiant en deuxième année de <strong>BTS SIO option SLAM</strong>
             (Solutions Logicielles et Applications Métiers) à IFIDE sup formation Eckbolsheim.
             Mon parcours combine une formation technique solide et une activité
             de freelance qui me permet d'appliquer mes compétences sur des

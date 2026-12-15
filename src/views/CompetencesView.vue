@@ -53,8 +53,9 @@ const toggleCompetence = (comp) => {
         </div>
       </div>
 
-      <!-- Téléchargement officiel -->
-<div class="download-block">
+      <!-- Téléchargement officiel : masqué dans la beta, le .xlsx sera refait
+           avec les projets à jour pour la version finale -->
+<div v-if="false" class="download-block">
   <p class="download-label">Format officiel </p>
   <a
     href="/documents/tableau.xlsx"

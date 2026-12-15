@@ -11,8 +11,8 @@ import ProjectCard from '../components/ProjectCard.vue'
         <p class="page-eyebrow">Tous les projets</p>
         <h1 class="page-title">Réalisations</h1>
         <p class="page-subtitle">
-          Six projets en cours d'année, en formation comme en milieu
-          professionnel. Chaque projet est documenté en détail.
+          Quatre projets choisis : trois réalisés en stage et un projet
+          personnel. Chaque projet est documenté en détail.
         </p>
       </header>
 

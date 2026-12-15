@@ -11,62 +11,29 @@ const competences = [
   { code: 'H', label: 'Organiser son développement pro' },
 ]
 
-// Réalisations organisées par catégorie (selon le format officiel du tableau)
-const realisations = [
-  {
-    categorie: 'En cours de formation',
-    items: [
-      {
-        titre: 'Portfolio personnel — HTML / CSS from scratch',
-        periode: '01/06/26',
-        slug: 'portfolio',
-        competences: ['E', 'H'],
-      },
-      
-      {
-        titre: "TP Gestion d'une collection — PHP / MySQL multi-tables",
-        periode: '03/11/25 → 12/12/25',
-        slug: 'tp-collection',
-        competences: ['C', 'F'],
-      },
-      {
-        titre: "Projet AP2 « Parcus » — Infrastructure réseau d'une DSI sur VM",
-        periode: '06/01/26 → 28/06/26',
-        slug: 'parcus',
-        competences: ['C', 'D', 'F', 'G'],
-      },
-      {
-        titre: 'Initiation Node.js / Vue.js — développement front-end moderne',
-        periode: '01/02/26 → 30/04/26',
-        slug: null,
-        competences: ['C', 'F'],
-      },
-      {
-        titre: 'Veille technologique et construction du projet professionnel',
-        periode: '01/09/25 → 30/05/26',
-        slug: null,
-        competences: ['H'],
-      },
-    ],
-  },
-  {
-    categorie: 'En milieu professionnel — 1ʳᵉ année',
-    items: [
-      {
-        titre: 'Stage Nerleuro — accompagnement de personnes neuroatypiques',
-        periode: '04/05/26 → 26/06/26',
-        slug: 'nerleuro',
-        competences: ['C', 'D', 'F', 'G'],
-      },
-      {
-        titre: 'Mission freelance — Site vitrine WordPress Clean & CO',
-        periode: '03/05/26 → 03/07/26',
-        slug: 'clean-co',
-        competences: ['E', 'F', 'G',  'H'],
-      },
-    ],
-  },
+// Les catégories du tableau officiel, dans l'ordre d'affichage.
+// Les lignes ne sont plus écrites à la main : elles sont calculées
+// à partir des projets (champs cadre, periode et competences).
+const categories = [
+  { cadre: 'formation', titre: 'En cours de formation' },
+  { cadre: 'stage1',    titre: 'En milieu professionnel — 1ʳᵉ année' },
+  { cadre: 'stage2',    titre: 'En milieu professionnel — 2ᵉ année' },
+  { cadre: 'perso',     titre: 'Réalisation personnelle (classement à valider)' },
 ]
+
+const realisations = categories
+  .map(cat => ({
+    categorie: cat.titre,
+    items: projects
+      .filter(p => p.cadre === cat.cadre)
+      .map(p => ({
+        titre: `${p.title} — ${p.subtitle}`,
+        periode: p.periode,
+        slug: p.slug,
+        competences: p.competences,
+      })),
+  }))
+  .filter(bloc => bloc.items.length > 0)   // on n'affiche pas une catégorie vide
 
 // Helper : vérifie si une réalisation a une compétence
 const aCompetence = (item, code) => item.competences.includes(code)

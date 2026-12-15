@@ -1,8 +1,10 @@
 <script setup>
+import { projects } from '../data/projects'
+
 // Stats affichées sous la tagline
 const stats = [
-  { value: '1',  label: 'année BTS SIO' },
-  { value: '5',  label: 'projets référencés' },
+  { value: '2ᵉ', label: 'année BTS SIO' },
+  { value: String(projects.length), label: 'projets présentés' },
   { value: '4+', label: 'technologies' },
 ]
 </script>
@@ -12,16 +14,16 @@ const stats = [
     <div class="hero-inner">
 
       <div class="hero-content">
-        <p class="hero-eyebrow">Portfolio 2025 — 2026</p>
+        <p class="hero-eyebrow">Portfolio 2026 — 2027</p>
 
         <h1 class="hero-title">
           Eric <em>Schmoezlin</em>
         </h1>
 
         <p class="hero-tagline">
-          Étudiant en BTS SIO option SLAM, première année à Strasbourg.
+          Étudiant en BTS SIO option SLAM, deuxième année à Strasbourg.
           Développeur en formation, passionné par l'informatique et les nouvelles technologies.
-          En stage et à la recherche active d'une alternance pour la rentrée 2026.
+          En stage chez Lernumérique.
         </p>
 
         <ul class="hero-stats">

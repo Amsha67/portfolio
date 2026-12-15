@@ -14,7 +14,7 @@
           <p>Le présent site est édité par :</p>
           <ul>
             <li><strong>Nom</strong> : Eric Schmoezlin</li>
-            <li><strong>Statut</strong> : Étudiant en BTS SIO option SLAM, 1ʳᵉ année</li>
+            <li><strong>Statut</strong> : Étudiant en BTS SIO option SLAM, 2ᵉ année</li>
             <li><strong>Adresse</strong> : Strasbourg, France</li>
             <li><strong>Email</strong> : <a href="mailto:contact@ericschmoezlin.fr">contact@ericschmoezlin.fr</a></li>
           </ul>
