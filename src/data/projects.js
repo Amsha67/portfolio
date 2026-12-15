@@ -96,6 +96,11 @@ add_action('init', 'originel_declarer_taxonomies');`
             {
                 title: 'Suivre les logs, les spams et les robots',
                 content: "Après l'ouverture, les statistiques affichaient environ 5 000 visiteurs par mois : en analysant le trafic, il s'agissait surtout de robots. Des filtres ont ramené le chiffre à environ 150 vrais visiteurs français par mois, et les robots ont été limités dans Wordfence. Le formulaire de contact recevait des spams : Antispam Bee, un champ piège (honeypot) et un jeton ont réglé le problème. Les pages introuvables (404) apparues après l'ouverture ont été surveillées, puis corrigées par 75 redirections.",
+                image: {
+                    src: '/projets/originel/trafic-bots.png',
+                    alt: "Statistiques Independent Analytics : 9 479 visiteurs sur 30 jours, taux de rebond de 97 %, une grande part venant des États-Unis",
+                    caption: "Trafic brut sur 30 jours : 9 479 visiteurs, 97 % de rebond et 1,14 vue par session, la signature de robots"
+                },
             },
             {
                 title: 'Un thème et une extension sur mesure',
