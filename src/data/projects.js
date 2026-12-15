@@ -214,6 +214,11 @@ add_action('init', 'originel_declarer_taxonomies');`
             {
                 title: 'Le principe',
                 content: "L'utilisateur glisse les PDF dans l'interface. Le texte est extrait, l'IA (Claude Haiku, environ 0,001 € par fiche) le transforme en données structurées, puis un moteur de règles métier écrit en PHP décide des valeurs finales. Le résultat est écrit dans le Google Sheet du client, cellule par cellule, avec une couleur pour ce qui est trouvé, manquant ou douteux. Pas de base de données : le Google Sheet reste la source de vérité, c'est l'outil habituel du client.",
+                image: {
+                    src: '/projets/jobsecu/interface.png',
+                    alt: "Interface Jobsecu : zone de dépôt des PDF et choix de l'onglet Google Sheets",
+                    caption: "L'interface : on glisse les fiches PDF, l'API Claude est connectée"
+                },
             },
             {
                 title: 'L\'IA lit, le code décide',
@@ -283,6 +288,11 @@ $response = Http::asForm()->post('https://oauth2.googleapis.com/token', [
             {
                 title: 'Tests, documentation et suite',
                 content: "Tests manuels progressifs avec des commandes Artisan dédiées (test:pdf, test:sheets), puis sur des PDF réels de cinq fournisseurs, y compris des cas limites (fiche en allemand, accessoires, encodage défectueux). Documentation : README, documentation technique, guide utilisateur et dictionnaire de données. Phase 2 prévue : déploiement avec un certificat SSL valide, authentification et tests automatisés.",
+                image: {
+                    src: '/projets/jobsecu/export-csv.png',
+                    alt: "Guide d'utilisation et bouton d'export CSV WooCommerce",
+                    caption: "Le guide intégré et l'export CSV pour WooCommerce"
+                },
             },
         ],
 
