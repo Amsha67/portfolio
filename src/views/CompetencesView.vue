@@ -55,7 +55,7 @@ const toggleCompetence = (comp) => {
 
       <!-- Téléchargement officiel : masqué dans la beta, le .xlsx sera refait
            avec les projets à jour pour la version finale -->
-<div v-if="false" class="download-block">
+<div class="download-block">
   <p class="download-label">Format officiel </p>
   <a
     href="/documents/tableau.xlsx"
@@ -63,7 +63,7 @@ const toggleCompetence = (comp) => {
     class="download-btn"
   >
     <span>Télécharger le tableau de synthèse</span>
-    <span class="download-meta">.xlsx · 15 Ko</span>
+    <span class="download-meta">.xlsx · version beta</span>
   </a>
 </div>
 
